@@ -5,13 +5,17 @@ const MODAL_STYLES = {
   position: "fixed",
   top: "50%",
   left: "50%",
-  backgroundColor: "rgb(34,34,34)",
+  backgroundColor: "#23262b",
   transform: "translate(-50%, -50%)",
   zIndex: 1000,
   height: "90%",
   width: "90%",
-  borderRadius: "10px",
-  padding: "20px",
+  maxWidth: "900px",
+  borderRadius: "16px",
+  border: "1px solid rgba(255, 255, 255, 0.1)",
+  boxShadow: "0 24px 60px rgba(0, 0, 0, 0.55)",
+  padding: "24px",
+  overflowY: "auto",
 };
 
 const OVERLAY_STYLES = {
@@ -30,16 +34,16 @@ export default function Modal({ children, onClose }) {
       <div style={OVERLAY_STYLES} />
       <div style={MODAL_STYLES}>
         <button
-          className="btn btn-danger"
+          className="btn-close"
+          aria-label="Close"
           onClick={onClose}
           style={{
             position: "absolute",
-            top: "10px",
-            right: "10px",
+            top: "16px",
+            right: "16px",
+            zIndex: 1,
           }}
-        >
-          X
-        </button>
+        />
 
         {children}
       </div>
