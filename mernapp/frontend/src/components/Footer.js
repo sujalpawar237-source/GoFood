@@ -1,20 +1,33 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { ClocheIcon } from "./Icons";
 function Footer() {
   return (
-    <div>
-      <footer className="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 gf-footer">
-        <div className="col-md-4 d-flex align-items-center">
-          <Link
-            to="/"
-            className="mb-3 me-2 mb-md-0 text-muted text-decoration-none lh-1"
-          ></Link>
-          <span className="text-muted">© 2026 GoFood, Inc</span>
+    <footer className="gf-footer">
+      <div className="container gf-footer-inner">
+        <div className="gf-footer-brand">
+          <ClocheIcon size={22} />
+          <span>GoFood</span>
         </div>
-
-        <ul className="nav col-md-4 justify-content-end list-unstyled d-flex"></ul>
-      </footer>
-    </div>
+        <p className="gf-footer-tagline">
+          Order delicious food at your doorstep
+        </p>
+        <ul className="gf-footer-links">
+          <li>
+            <Link to="/">Home</Link>
+          </li>
+          <li>
+            <Link to="/login">Login</Link>
+          </li>
+          <li>
+            <Link to="/createuser">Sign Up</Link>
+          </li>
+        </ul>
+        <span className="gf-footer-copy">
+          © 2026 GoFood, Inc. All rights reserved.
+        </span>
+      </div>
+    </footer>
   );
 }
 

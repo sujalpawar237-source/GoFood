@@ -1,15 +1,22 @@
 import React from "react";
 import trash from "../trash.svg";
 import { useCart, useDispatchCart } from "../components/ContextReducer";
+import { CartIcon } from "../components/Icons";
 function Cart() {
   let data = useCart();
   let dispatch = useDispatchCart();
   if (data.length === 0) {
     return (
-      <div>
-        <div className="m-5 w-100 text-center fs-3 text-success">
-          The Cart is Empty!
+      <div className="gf-empty-cart">
+        <div className="gf-empty-cart-icon">
+          <CartIcon size={40} />
         </div>
+        <div className="fs-4 fw-semibold text-success">
+          Your cart is empty
+        </div>
+        <p className="text-muted mb-0">
+          Add some delicious items from the menu to get started
+        </p>
       </div>
     );
   }
@@ -80,10 +87,10 @@ function Cart() {
             ))}
           </tbody>
         </table>
-        <div>
-          <h1 className="fs-2">Total Price: {totalPrice}/-</h1>
-        </div>
-        <div>
+        <div className="gf-cart-summary">
+          <div className="gf-total">
+            Total Price: <span>₹{totalPrice}/-</span>
+          </div>
           <button className="btn btn-success px-4" onClick={handleCheckOut}>Check Out</button>
         </div>
       </div>

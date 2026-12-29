@@ -11,53 +11,56 @@ function Card(props) {
   const [qty, setQty] = useState(1);
   const [size, setSize] = useState("");
 
- const handleAddToCart = async () => {
-  let food = data.find(
-    item =>
-      item.id === props.foodItem._id &&
-      item.size === size
-  );
+  const handleAddToCart = async () => {
+    let food = data.find(
+      item =>
+        item.id === props.foodItem._id &&
+        item.size === size
+    );
 
-  if (food) {
-    dispatch({
-      type: "UPDATE",
-      id: props.foodItem._id,
-      price: finalPrice,
-      qty: parseInt(qty),
-      size: size,
-    });
-  } else {
-    dispatch({
-      type: "ADD",
-      id: props.foodItem._id,
-      name: props.foodItem.name,
-      price: finalPrice,
-      qty: parseInt(qty),
-      size: size,
-    });
-  }
-};
+    if (food) {
+      dispatch({
+        type: "UPDATE",
+        id: props.foodItem._id,
+        price: finalPrice,
+        qty: parseInt(qty),
+        size: size,
+      });
+    } else {
+      dispatch({
+        type: "ADD",
+        id: props.foodItem._id,
+        name: props.foodItem.name,
+        price: finalPrice,
+        qty: parseInt(qty),
+        size: size,
+      });
+    }
+  };
   let finalPrice = qty * parseInt(options[size]);
   useEffect(() => {
     setSize(priceRef.current.value);
   }, []);
 
   return (
-    <div className="card mt-3" style={{ width: "18rem", maxHeight: "360px" }}>
-      <img
-        className="card-img-top"
-        src={props.foodItem.img}
-        alt= {props.foodItem.name}
-        style={{ height: "160px", objectFit: "fill" }}
-      />
-      <div className="card-body">
+    <div className="card food-card h-100">
+      <div className="food-card-img">
+        <img
+          className="card-img-top"
+          src={props.foodItem.img}
+          alt={props.foodItem.name}
+        />
+      </div>
+      <div className="card-body d-flex flex-column">
         <h5 className="card-title">{props.foodItem.name}</h5>
+        {props.foodItem.description ? (
+          <p className="food-card-desc">{props.foodItem.description}</p>
+        ) : null}
 
-        <div className="container w-100 ">
+        <div className="food-card-controls">
           <select
-            name=""
-            id=""
-            className="m-2 h-100  bg-success rounded"
+            className="gf-select gf-select-qty"
+            aria-label="Quantity"
             onChange={(e) => setQty(e.target.value)}
           >
             {Array.from(Array(6), (e, i) => {
@@ -70,7 +73,8 @@ function Card(props) {
           </select>
 
           <select
-            className="m-2 h-100  bg-success rounded"
+            className="gf-select gf-select-size"
+            aria-label="Size"
             ref={priceRef}
             onChange={(e) => setSize(e.target.value)}
           >
@@ -82,16 +86,18 @@ function Card(props) {
               );
             })}
           </select>
-
-          <div className="d-inline h-100 fs-5">₹{finalPrice}/-</div>
         </div>
-        <hr />
-        <button
-          className={"btn btn-success justify-center ms-2"}
-          onClick={handleAddToCart}
-        >
-          Add to Cart
-        </button>
+
+        <div className="food-card-footer">
+          <span className="gf-price">₹{finalPrice}/-</span>
+          <button
+            type="button"
+            className="gf-add-btn"
+            onClick={handleAddToCart}
+          >
+            Add to Cart
+          </button>
+        </div>
       </div>
     </div>
   );

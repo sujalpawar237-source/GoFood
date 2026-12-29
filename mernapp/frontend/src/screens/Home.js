@@ -38,15 +38,23 @@ function Home() {
         >
           <div className="carousel-inner" id="carousel">
             <div className="carousel-caption" style={{ zIndex: "10" }}>
-              <div className="d-flex justify-content-center">
-                <input
-                  className="form-control me-2"
-                  type="search"
-                  placeholder="Search"
-                  aria-label="Search"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                />
+              <div className="gf-hero-caption">
+                <div className="gf-hero-text">
+                  <h1 className="gf-hero-title">Craving something?</h1>
+                  <p className="gf-hero-sub mb-0">
+                    Order delicious food at your doorstep
+                  </p>
+                </div>
+                <div className="d-flex justify-content-center gf-search-wrap">
+                  <input
+                    className="form-control gf-search"
+                    type="search"
+                    placeholder="Search for dishes..."
+                    aria-label="Search"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                  />
+                </div>
                 {/* <button
                   className="btn btn-outline-success text-white bg-success"
                   type="submit"
@@ -113,11 +121,11 @@ function Home() {
         </div>
       </div>
 
-      <div className="container">
+      <div className="container gf-menu">
         {foodCat !== []
           ? foodCat.map((data) => {
               return (
-                <div className="row mb-3">
+                <div className="row gy-4 mb-5">
                   <div key={data._id} className="fs-3 m-3 gf-section-title">
                     {data.CategoryName}
                   </div>

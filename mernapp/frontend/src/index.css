@@ -262,6 +262,332 @@ code {
 
 /* ---------- Footer ---------- */
 .gf-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2.75rem 0 1.75rem;
+  margin-top: 1rem;
+}
+
+.gf-footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: center;
+}
+
+.gf-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: #fff;
+  font-size: 1.25rem;
+  letter-spacing: 0.3px;
+}
+
+.gf-footer-brand svg {
+  color: var(--bs-success);
+}
+
+.gf-footer-tagline {
   color: #868e96;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.gf-footer-links {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.gf-footer-links a {
+  color: #adb5bd;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.gf-footer-links a:hover {
+  color: #fff;
+}
+
+.gf-footer-copy {
+  color: #6c757d;
+  font-size: 0.8rem;
+}
+
+/* ---------- Hero / carousel ---------- */
+#carousel .carousel-caption {
+  bottom: 14%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.gf-hero-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.gf-hero-text {
+  text-align: center;
+}
+
+.gf-hero-title {
+  font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.35rem;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
+}
+
+.gf-hero-sub {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.gf-search-wrap {
+  width: 100%;
+  max-width: 560px;
+}
+
+.gf-search {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Menu section ---------- */
+.gf-menu {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+/* ---------- Food cards ---------- */
+.food-card .food-card-img {
+  height: 170px;
+  overflow: hidden;
+}
+
+.food-card .food-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.food-card .card-body {
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.food-card-desc {
+  color: #adb5bd;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+}
+
+.food-card-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+  margin-bottom: 0.9rem;
+}
+
+.gf-select {
+  background-color: #2b2e34;
+  color: #f1f3f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gf-select:focus {
+  outline: none;
+  border-color: var(--bs-success);
+  box-shadow: 0 0 0 0.15rem rgba(25, 135, 84, 0.25);
+}
+
+.gf-select option {
+  background-color: #2b2e34;
+  color: #f1f3f5;
+}
+
+.gf-select-qty {
+  flex: 0 0 74px;
+}
+
+.gf-select-size {
+  flex: 1;
+}
+
+.food-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.gf-price {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.gf-add-btn {
+  flex: 1;
+  background: var(--bs-success);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.gf-add-btn:hover {
+  background: #157347;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(25, 135, 84, 0.4);
+}
+
+/* ---------- Auth pages ---------- */
+.gf-auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, rgba(25, 135, 84, 0.14), transparent 60%),
+    radial-gradient(800px 500px at -10% 110%, rgba(32, 201, 151, 0.08), transparent 55%);
+}
+
+.gf-auth-card {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 20px !important;
+  background-color: #23262c !important;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5) !important;
+  padding: 2.4rem 2.2rem !important;
+}
+
+.gf-auth-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: rgba(25, 135, 84, 0.16);
+  color: var(--bs-success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+.gf-auth-title {
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  margin-bottom: 0.25rem;
+}
+
+.gf-auth-sub {
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.gf-auth-submit {
+  padding: 0.6rem;
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+.form-control,
+.form-select {
+  background-color: #2b2e34;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f1f3f5;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.form-control::placeholder {
+  color: #6c757d;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #2b2e34;
+  color: #f1f3f5;
+  border-color: var(--bs-success);
+  box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+}
+
+.form-label {
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: #dee2e6;
+}
+
+/* ---------- Cart ---------- */
+.gf-empty-cart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 3.5rem 1rem;
+  text-align: center;
+}
+
+.gf-empty-cart-icon {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(25, 135, 84, 0.14);
+  color: var(--bs-success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.4rem;
+}
+
+.gf-cart-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gf-total {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #adb5bd;
+}
+
+.gf-total span {
+  color: #fff;
+  font-weight: 700;
 }
