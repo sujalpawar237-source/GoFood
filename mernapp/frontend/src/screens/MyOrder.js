@@ -7,7 +7,7 @@ export default function MyOrder() {
     const [orderData, setorderData] = useState({})
 
     const fetchMyOrder = async () => {
-        console.log(localStorage.getItem('userEmail'))
+        console.log(sessionStorage.getItem('userEmail'))
         await fetch(`${process.env.REACT_APP_API_URL}/api/myOrderData`, {
             // credentials: 'include',
             // Origin:"http://localhost:3000/login",
@@ -16,7 +16,7 @@ export default function MyOrder() {
                 'Content-Type': 'application/json'
             },
             body:JSON.stringify({
-                email:localStorage.getItem('userEmail')
+                email:sessionStorage.getItem('userEmail')
             })
         }).then(async (res) => {
             let response = await res.json()

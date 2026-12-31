@@ -10,15 +10,15 @@ export default function Navbar() {
   const [cartView, setCartView] = React.useState(false);
   let data = useCart();
   const navigate = useNavigate();
-  const isLoggedIn = !!localStorage.getItem("authToken");
+  const isLoggedIn = !!sessionStorage.getItem("authToken");
   const userName =
-    localStorage.getItem("userName") ||
-    (localStorage.getItem("userEmail") || "").split("@")[0];
+    sessionStorage.getItem("userName") ||
+    (sessionStorage.getItem("userEmail") || "").split("@")[0];
 
   const handleLogout = () => {
-    localStorage.removeItem("authToken");
-    localStorage.removeItem("userEmail");
-    localStorage.removeItem("userName");
+    sessionStorage.removeItem("authToken");
+    sessionStorage.removeItem("userEmail");
+    sessionStorage.removeItem("userName");
     navigate("/login");
   };
 

@@ -22,7 +22,7 @@ function Cart() {
   }
 
   const handleCheckOut = async () => {
-    let userEmail = localStorage.getItem("userEmail");
+    let userEmail = sessionStorage.getItem("userEmail");
     let response = await fetch(`${process.env.REACT_APP_API_URL}/api/orderData`, {
       method: "POST",
       headers: {

@@ -27,12 +27,12 @@ function Login() {
       alert("Enter valid credentials");
     }
     if (json.success) {
-      localStorage.setItem("userEmail", json.email);
-      localStorage.setItem("authToken", json.authToken);
+      sessionStorage.setItem("userEmail", json.email);
+      sessionStorage.setItem("authToken", json.authToken);
       if (json.name) {
-        localStorage.setItem("userName", json.name);
+        sessionStorage.setItem("userName", json.name);
       }
-      console.log(localStorage.getItem("authToken"));
+      console.log(sessionStorage.getItem("authToken"));
       navigate("/");
     }
   };
