@@ -29,6 +29,9 @@ function Login() {
     if (json.success) {
       localStorage.setItem("userEmail", json.email);
       localStorage.setItem("authToken", json.authToken);
+      if (json.name) {
+        localStorage.setItem("userName", json.name);
+      }
       console.log(localStorage.getItem("authToken"));
       navigate("/");
     }

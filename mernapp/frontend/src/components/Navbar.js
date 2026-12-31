@@ -4,17 +4,21 @@ import Badge from "react-bootstrap/Badge";
 import Modal from "../Modal";
 import Cart from "../screens/Cart";
 import { useCart } from "./ContextReducer";
-import { ClocheIcon, CartIcon, LogoutIcon } from "./Icons";
+import { ClocheIcon, CartIcon, LogoutIcon, UserIcon } from "./Icons";
 
 export default function Navbar() {
   const [cartView, setCartView] = React.useState(false);
   let data = useCart();
   const navigate = useNavigate();
   const isLoggedIn = !!localStorage.getItem("authToken");
+  const userName =
+    localStorage.getItem("userName") ||
+    (localStorage.getItem("userEmail") || "").split("@")[0];
 
   const handleLogout = () => {
     localStorage.removeItem("authToken");
     localStorage.removeItem("userEmail");
+    localStorage.removeItem("userName");
     navigate("/login");
   };
 
@@ -74,6 +78,13 @@ export default function Navbar() {
                 </>
               ) : (
                 <>
+                  <span
+                    className="gf-user-name d-none d-md-inline-flex"
+                    title={userName}
+                  >
+                    <UserIcon />
+                    <span className="gf-user-name-text">{userName}</span>
+                  </span>
                   <button
                     type="button"
                     className="gf-btn-cart"
